@@ -25,7 +25,7 @@ The script verifies the CPython embedded distribution and Tcl/Tk MSI by SHA-256,
 
 ## MSI package
 
-The MSI is built on GitHub with WiX 5 from the same staged files as the EXE installer. `installer.wxs` describes it, and the `msi` job in `.github/workflows/windows.yml` builds it, installs it as a standard user, starts the editor and uninstalls it. Build locally on Windows with `dotnet tool install --global wix --version 5.0.2`, unpack `dist/Tempo-stage.zip` to a folder and run `wix build installer.wxs -arch x64 -d Version=3.0.1 -d StageDir=<folder> -sval -o Tempo-3-Setup.msi`.
+The MSI is built on GitHub with WiX 5 from the same staged files as the EXE installer. `installer.wxs` describes it, and the `msi` job in `.github/workflows/windows.yml` builds it, installs it as a standard user, starts the editor and uninstalls it. Build locally on Windows with `dotnet tool install --global wix --version 5.0.2`, unpack `dist/Tempo-stage.zip` to a folder and run `wix build installer.wxs -arch x64 -d Version=3.0.1 -d StageDir=<folder> -o Tempo-3-Setup.msi`.
 
 ## Publish a release
 
