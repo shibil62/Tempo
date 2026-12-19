@@ -1,0 +1,73 @@
+name: Build Windows installer
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: Request SignPath signing after project approval
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: debian:13-slim
+    timeout-minutes: 25
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git python3 msitools nsis ffmpeg
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_tempo
+      - run: python3 build_release.py
+      - id: unsigned
+        uses: actions/upload-artifact@v7
+        with:
+          name: Tempo-Windows-unsigned
+          path: dist/Tempo-3-Setup.exe
+          if-no-files-found: error
+      - name: Request installer signature
+        if: github.event_name == 'workflow_dispatch' && inputs.sign && github.ref == 'refs/heads/main'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch' && inputs.sign && github.ref == 'refs/heads/main'
+        with:
+          name: Tempo-Windows-signing-output
+          path: signed/
+          if-no-files-found: error
+  smoke-test:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: Tempo-Windows-unsigned
+      - name: Test installation, Tk startup and removal
+        shell: pwsh
+        run: |
+          $app = Join-Path $env:LOCALAPPDATA 'Programs\Tempo'
+          $result = Start-Process .\Tempo-3-Setup.exe -ArgumentList '/S' -Wait -PassThru
+          if ($result.ExitCode -ne 0) { throw 'Setup failed' }
+          Push-Location $app
+          try {
+            .\python.exe -c "import tempo; w=tempo.tk.Tk(); editor=tempo.App(w); w.update(); w.destroy()"
+            if ($LASTEXITCODE -ne 0) { throw 'Editor failed to open' }
+          } finally { Pop-Location }
+          Start-Process (Join-Path $app 'Uninstall.exe') -ArgumentList '/S' -Wait
+          if (Test-Path (Join-Path $app 'Tempo.exe')) { throw 'Uninstall failed' }
