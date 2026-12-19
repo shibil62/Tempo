@@ -4,13 +4,13 @@
 
 Tempo is a lightweight local video editor designed for older processors, modest graphics hardware and limited RAM. Its reduced-resolution preview keeps editing practical, while CPU-based motion estimation generates intermediate frames during export. A dedicated GPU is optional.
 
-## Download Tempo 3.0.0
+## Download
 
 | Download | Description |
 | --- | --- |
-| **[Windows installer (EXE)](https://github.com/shibil62/Tempo/releases/download/v3.0.0/Tempo-3-Setup.exe)** | Windows x64 setup · 14.53 MiB |
-| [Source code (ZIP)](https://github.com/shibil62/Tempo/archive/refs/tags/v3.0.0.zip) | Source of the published installer |
-| [All release assets and checksum](https://github.com/shibil62/Tempo/releases/tag/v3.0.0) | Release notes and SHA-256 |
+| **[Windows installer (EXE)](https://github.com/shibil62/Tempo/releases/latest/download/Tempo-3-Setup.exe)** | Windows x64 setup |
+| [Source code (ZIP)](https://github.com/shibil62/Tempo/archive/refs/heads/main.zip) | Latest source |
+| [All releases and checksums](https://github.com/shibil62/Tempo/releases/latest) | Release notes and SHA-256 |
 
 The installer is unsigned while SignPath project approval is pending. Download it directly using the links above, or open the Releases section.
 
@@ -21,8 +21,6 @@ The installer is unsigned while SignPath project approval is pending. Download i
 - Lightweight 448 × 252, 10 FPS preview with interpolation reserved for export.
 - Precise video cutting, automatic gap closure, undo and redo.
 - Local processing. No account or cloud video upload required.
-
-you can edit on modest hardware. Your video stays on your computer.
 
 [Windows releases](https://github.com/shibil62/Tempo/releases) · [Build instructions](BUILDING.md) · [Release notes](CHANGELOG.md) · [Code signing policy](SIGNING.md) · [MIT license](LICENSE)
 
