@@ -1,6 +1,28 @@
 # Tempo
 
-**Cut a clip, shape its speed, and export a smooth MP4 on Windows.** Tempo works locally and uses a small, muted preview so you can edit on modest hardware. Your video stays on your computer.
+**Smooth slow motion for low-end Windows PCs.**
+
+Tempo is a lightweight local video editor designed for older processors, modest graphics hardware and limited RAM. Its reduced-resolution preview keeps editing practical, while CPU-based motion estimation generates intermediate frames during export. A dedicated GPU is optional.
+
+## Download Tempo 3.0.0 Preview 1
+
+| Download | Description |
+| --- | --- |
+| **[Windows installer (EXE)](https://github.com/shibil62/Tempo/releases/download/v3.0.0-preview.1/Tempo-3-Setup.exe)** | Windows x64 setup · 14.53 MiB |
+| [Source code (ZIP)](https://github.com/shibil62/Tempo/archive/refs/tags/v3.0.0-preview.1.zip) | Source of the published installer |
+| [All release assets and checksum](https://github.com/shibil62/Tempo/releases/tag/v3.0.0-preview.1) | Release notes and SHA-256 |
+
+The installer is unsigned. This is a preview release. Download it directly using the links above.
+
+## Features
+
+- Motion-compensated slow motion with up to 60 FPS exports.
+- Select the interval to retime from 0.125× to 8× and shape a custom five-point speed curve.
+- Lightweight 448 × 252, 10 FPS preview with interpolation reserved for export.
+- Precise video cutting, automatic gap closure, undo and redo.
+- Local processing. No account or cloud video upload required.
+
+you can edit on modest hardware. Your video stays on your computer.
 
 [Windows releases](https://github.com/shibil62/Tempo/releases) · [Build instructions](BUILDING.md) · [Release notes](CHANGELOG.md) · [Code signing policy](SIGNING.md) · [MIT license](LICENSE)
 
