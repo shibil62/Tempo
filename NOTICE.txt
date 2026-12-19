@@ -1,0 +1,8 @@
+Tempo runs the following independent programs locally.
+CPython 3.12.10, Python Software Foundation. See LICENSE.txt and https://www.python.org/downloads/release/python-31210/
+Tcl/Tk binaries from the same CPython release. See tcl directory for notices.
+FFmpeg 7.1 from imageio-ffmpeg 0.6.0 win_amd64, https://pypi.org/project/imageio-ffmpeg/0.6.0/
+FFprobe from @ffprobe-installer/win32-x64 5.1.0, https://www.npmjs.com/package/@ffprobe-installer/win32-x64
+FFmpeg project and sources https://ffmpeg.org/download.html
+See ffmpeg.exe -L and ffprobe.exe -L for license details. Compiled with external libraries. The bundled binaries are unmodified.
+This is a personal test build. Before public redistribution provide corresponding source for the exact external binaries and all required notices.
