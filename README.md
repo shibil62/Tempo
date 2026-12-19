@@ -9,6 +9,7 @@ Tempo is a lightweight local video editor designed for older processors, modest 
 | Download | Description |
 | --- | --- |
 | **[Windows installer (EXE)](https://github.com/shibil62/Tempo/releases/latest/download/Tempo-3-Setup.exe)** | Windows x64 setup |
+| [Windows installer (MSI)](https://github.com/shibil62/Tempo/releases/latest/download/Tempo-3-Setup.msi) | Same app as an MSI package |
 | [Source code (ZIP)](https://github.com/shibil62/Tempo/archive/refs/heads/main.zip) | Latest source |
 | [All releases and checksums](https://github.com/shibil62/Tempo/releases/latest) | Release notes and SHA-256 |
 
@@ -26,7 +27,7 @@ The installer is unsigned while SignPath project approval is pending. Download i
 
 ## Install on Windows x64
 
-Download `Tempo-3-Setup.exe` from the release assets. The installer includes Python and Tcl/Tk. Tempo uses your existing FFmpeg and FFprobe if available. If either is missing, first launch offers a verified download of up to 60 MB. You can also install the tools yourself and reopen Tempo. It installs for the current user and adds shortcuts to the desktop and Start menu.
+Download `Tempo-3-Setup.exe`, or the MSI `Tempo-3-Setup.msi`, from the release assets. Use one of them, not both. The installer includes Python and Tcl/Tk. Tempo uses your existing FFmpeg and FFprobe if available. If either is missing, first launch offers a verified download of up to 60 MB. You can also install the tools yourself and reopen Tempo. It installs for the current user and adds shortcuts to the desktop and Start menu.
 
 Uninstall through **Settings → Apps → Tempo**. Your videos and saved exports remain in place.
 
@@ -34,6 +35,7 @@ The current installer is **unsigned**. Check its SHA-256 against the checksum in
 
 ```powershell
 Get-FileHash .\Tempo-3-Setup.exe -Algorithm SHA256
+Get-FileHash .\Tempo-3-Setup.msi -Algorithm SHA256
 ```
 
 ## Make a slow motion edit

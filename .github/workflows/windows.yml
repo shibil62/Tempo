@@ -2,6 +2,7 @@ name: Build Windows installer
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -12,6 +13,8 @@ on:
 permissions:
   contents: read
   actions: read
+env:
+  TEMPO_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '3.0.0' }}
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -45,6 +48,11 @@ jobs:
           wait-for-completion: true
           output-artifact-directory: signed
       - uses: actions/upload-artifact@v7
+        with:
+          name: Tempo-stage
+          path: dist/Tempo-stage.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'workflow_dispatch' && inputs.sign && github.ref == 'refs/heads/main'
         with:
           name: Tempo-Windows-signing-output
@@ -71,3 +79,77 @@ jobs:
           } finally { Pop-Location }
           Start-Process (Join-Path $app 'Uninstall.exe') -ArgumentList '/S' -Wait
           if (Test-Path (Join-Path $app 'Tempo.exe')) { throw 'Uninstall failed' }
+  msi:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: Tempo-stage
+          path: stage-zip
+      - name: Install WiX
+        run: dotnet tool install --global wix --version 5.0.2
+      - name: Build MSI
+        shell: pwsh
+        run: |
+          $version = $env:TEMPO_VERSION.TrimStart('v')
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Bad version: $version" }
+          Expand-Archive stage-zip\Tempo-stage.zip stage
+          New-Item -ItemType Directory dist | Out-Null
+          wix build installer.wxs -arch x64 -d "Version=$version" -d "StageDir=$PWD\stage" -sice ICE38 -sice ICE64 -sice ICE91 -o dist\Tempo-3-Setup.msi
+          if ($LASTEXITCODE -ne 0) { throw 'WiX build failed' }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Tempo-Windows-msi
+          path: dist/Tempo-3-Setup.msi
+          if-no-files-found: error
+      - name: Test MSI install, Tk startup and removal
+        shell: pwsh
+        run: |
+          $app = Join-Path $env:LOCALAPPDATA 'Programs\Tempo'
+          $msi = (Resolve-Path dist\Tempo-3-Setup.msi).Path
+          $result = Start-Process msiexec.exe -ArgumentList '/i',"`"$msi`"",'/qn','/norestart','/l*v','install.log' -Wait -PassThru
+          if ($result.ExitCode -ne 0) { Get-Content install.log -Tail 60; throw "Install failed: $($result.ExitCode)" }
+          if (-not (Test-Path (Join-Path $app 'Tempo.exe'))) { throw 'Tempo.exe missing after install' }
+          Push-Location $app
+          try {
+            .\python.exe -c "import tempo; w=tempo.tk.Tk(); editor=tempo.App(w); w.update(); w.destroy()"
+            if ($LASTEXITCODE -ne 0) { throw 'Editor failed to open' }
+          } finally { Pop-Location }
+          $result = Start-Process msiexec.exe -ArgumentList '/x',"`"$msi`"",'/qn','/norestart','/l*v','uninstall.log' -Wait -PassThru
+          if ($result.ExitCode -ne 0) { Get-Content uninstall.log -Tail 60; throw "Uninstall failed: $($result.ExitCode)" }
+          if (Test-Path (Join-Path $app 'Tempo.exe')) { throw 'Uninstall left Tempo.exe behind' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Tempo-msi-logs
+          path: '*.log'
+          if-no-files-found: ignore
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [smoke-test, msi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: Tempo-Windows-unsigned
+          path: release
+      - uses: actions/download-artifact@v5
+        with:
+          name: Tempo-Windows-msi
+          path: release
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd release
+          sha256sum Tempo-3-Setup.exe Tempo-3-Setup.msi > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" Tempo-3-Setup.exe Tempo-3-Setup.msi SHA256SUMS.txt \
+            --title "Tempo $GITHUB_REF_NAME: smooth slow motion for low-end PCs" --generate-notes

@@ -1,0 +1,33 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Tempo" Manufacturer="Shibil" Version="$(var.Version)"
+           UpgradeCode="7413EEBC-2366-43E7-BC44-CE5B39FA3220" Scope="perUser">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Tempo is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="TempoIcon" SourceFile="$(var.StageDir)\Tempo.ico" />
+    <Property Id="ARPPRODUCTICON" Value="TempoIcon" />
+    <Property Id="ARPCOMMENTS" Value="Smooth slow motion for low-end PCs" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/shibil62/Tempo" />
+
+    <!-- Per-user install in %LOCALAPPDATA%\Programs\Tempo, no admin needed. Same folder as the EXE installer. -->
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Tempo">
+          <Files Include="$(var.StageDir)\**" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <Component Id="Shortcuts" Directory="INSTALLFOLDER">
+      <Shortcut Id="StartMenuShortcut" Name="Tempo" Directory="ProgramMenuFolder"
+                Target="[INSTALLFOLDER]Tempo.exe" WorkingDirectory="INSTALLFOLDER" Icon="TempoIcon" />
+      <Shortcut Id="DesktopShortcut" Name="Tempo" Directory="DesktopFolder"
+                Target="[INSTALLFOLDER]Tempo.exe" WorkingDirectory="INSTALLFOLDER" Icon="TempoIcon" />
+      <RegistryValue Root="HKCU" Key="Software\Tempo" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+      <!-- On uninstall also remove the FFmpeg and FFprobe files that Tempo downloaded later (with the marker files). -->
+      <RemoveFile Id="CleanDownloadedTools" Directory="INSTALLFOLDER" Name="*.*" On="uninstall" />
+    </Component>
+
+  </Package>
+</Wix>

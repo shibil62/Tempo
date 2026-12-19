@@ -38,6 +38,7 @@ def main():
         dest.mkdir(exist_ok=True)
         setup=dest/'Tempo-3-Setup.exe'
         shutil.copyfile(job/setup.name,setup)
+        shutil.make_archive(str(dest/'Tempo-stage'),'zip',stage)
         sha=hashlib.sha256(setup.read_bytes()).hexdigest()
         (dest/'SHA256SUMS.txt').write_text(f'{sha}  {setup.name}\n')
         print(sha)

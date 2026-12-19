@@ -5,3 +5,5 @@ remove.nsh
 *.mp4
 *.mov
 dist/
+*.msi
+*.wixpdb
