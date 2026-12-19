@@ -4,15 +4,15 @@
 
 Tempo is a lightweight local video editor designed for older processors, modest graphics hardware and limited RAM. Its reduced-resolution preview keeps editing practical, while CPU-based motion estimation generates intermediate frames during export. A dedicated GPU is optional.
 
-## Download Tempo 3.0.0 Preview 1
+## Download Tempo 3.0.0
 
 | Download | Description |
 | --- | --- |
-| **[Windows installer (EXE)](https://github.com/shibil62/Tempo/releases/download/v3.0.0-preview.1/Tempo-3-Setup.exe)** | Windows x64 setup · 14.53 MiB |
-| [Source code (ZIP)](https://github.com/shibil62/Tempo/archive/refs/tags/v3.0.0-preview.1.zip) | Source of the published installer |
-| [All release assets and checksum](https://github.com/shibil62/Tempo/releases/tag/v3.0.0-preview.1) | Release notes and SHA-256 |
+| **[Windows installer (EXE)](https://github.com/shibil62/Tempo/releases/download/v3.0.0/Tempo-3-Setup.exe)** | Windows x64 setup · 14.53 MiB |
+| [Source code (ZIP)](https://github.com/shibil62/Tempo/archive/refs/tags/v3.0.0.zip) | Source of the published installer |
+| [All release assets and checksum](https://github.com/shibil62/Tempo/releases/tag/v3.0.0) | Release notes and SHA-256 |
 
-The installer is unsigned. This is a preview release. Download it directly using the links above.
+The installer is unsigned while SignPath project approval is pending. Download it directly using the links above, or open the Releases section.
 
 ## Features
 
@@ -32,7 +32,7 @@ Download `Tempo-3-Setup.exe` from the release assets. The installer includes Pyt
 
 Uninstall through **Settings → Apps → Tempo**. Your videos and saved exports remain in place.
 
-The initial test installer is **unsigned**. Check its SHA-256 against the checksum in the release. A matching checksum confirms that the file matches the published build. It does not verify the publisher.
+The current installer is **unsigned**. Check its SHA-256 against the checksum in the release. A matching checksum confirms that the file matches the published build. It does not verify the publisher.
 
 ```powershell
 Get-FileHash .\Tempo-3-Setup.exe -Algorithm SHA256
@@ -90,7 +90,7 @@ Run `python tempo.py` with Python 3.12, Tk, FFmpeg and FFprobe installed. See [B
 
 ## Code signing policy
 
-The Windows preview is unsigned. See the [signing policy](SIGNING.md) for release ownership, the proposed SignPath process and verification requirements. Read the [privacy policy](PRIVACY.md) for details about optional downloads.
+The Windows release is unsigned. See the [signing policy](SIGNING.md) for release ownership, the proposed SignPath process and verification requirements. Read the [privacy policy](PRIVACY.md) for details about optional downloads.
 
 ## License
 
