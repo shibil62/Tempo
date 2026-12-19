@@ -100,7 +100,7 @@ jobs:
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Bad version: $version" }
           Expand-Archive stage-zip\Tempo-stage.zip stage
           New-Item -ItemType Directory dist | Out-Null
-          wix build installer.wxs -arch x64 -d "Version=$version" -d "StageDir=$PWD\stage" -sice ICE38 -sice ICE64 -sice ICE91 -o dist\Tempo-3-Setup.msi
+          wix build installer.wxs -arch x64 -d "Version=$version" -d "StageDir=$PWD\stage" -sval -o dist\Tempo-3-Setup.msi
           if ($LASTEXITCODE -ne 0) { throw 'WiX build failed' }
       - uses: actions/upload-artifact@v7
         with:
