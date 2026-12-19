@@ -3,10 +3,11 @@ import shutil,subprocess,os
 here=Path(__file__).resolve().parent
 os.chdir(here)
 build=here.parent/'build'
-for name in ('tempo.py','timeline.py','engine.py','start.py','Tempo.ico','README.md','NOTICE.txt'):
+if any((build/n).exists() for n in ('ffmpeg.exe','ffprobe.exe')): raise RuntimeError('Use a clean staging directory without media tools')
+for name in ('media_tools.py','LICENSE','PRIVACY.md','tempo.py','timeline.py','engine.py','start.py','Tempo.ico','README.md','NOTICE.txt'):
     shutil.copy2(name,build/name)
 shutil.copytree('icons',build/'icons',dirs_exist_ok=True)
-for name in ('ffmpeg.exe','ffprobe.exe','pythonw.exe','python312.zip','python312._pth','_tkinter.pyd','tkinter/__init__.py','tcl/tcl8.6/init.tcl','tcl/tk8.6/tk.tcl'):
+for name in ('pythonw.exe','python312.zip','python312._pth','_tkinter.pyd','tkinter/__init__.py','tcl/tcl8.6/init.tcl','tcl/tk8.6/tk.tcl'):
     assert (build/name).stat().st_size>0,name
 def compile_nsis(script):
     subprocess.run(['makensis','-V2',script],check=True)

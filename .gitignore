@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+remove.nsh
+*.exe
+*.mp4
+*.mov
+dist/

@@ -375,8 +375,9 @@ class App:
 
 if __name__=='__main__':
     root=tk.Tk()
-    if not binary('ffmpeg') or not binary('ffprobe'):
-        messagebox.showerror('Missing FFmpeg','Install FFmpeg and FFprobe or place both programs beside tempo.py. See README.txt.')
+    from media_tools import setup
+    missing=[name for name in ('ffmpeg','ffprobe') if not binary(name)]
+    if missing and not setup(root,base,missing):
         root.destroy()
     else:
         app=App(root)

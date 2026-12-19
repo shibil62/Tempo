@@ -2,6 +2,12 @@ Unicode true
 Target amd64-unicode
 !include "MUI2.nsh"
 Name "Tempo"
+VIProductVersion "3.0.0.0"
+VIAddVersionKey /LANG=1033 "ProductName" "Tempo"
+VIAddVersionKey /LANG=1033 "ProductVersion" "3.0.0"
+VIAddVersionKey /LANG=1033 "FileVersion" "3.0.0"
+VIAddVersionKey /LANG=1033 "FileDescription" "Tempo Windows installer"
+VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright 2026 Shibil"
 OutFile "../Tempo-3-Setup.exe"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\Tempo"
@@ -29,6 +35,12 @@ Section "Uninstall"
 Delete "$SMPROGRAMS\Tempo.lnk"
 Delete "$DESKTOP\Tempo.lnk"
 DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Tempo"
+IfFileExists "$INSTDIR\.tempo-ffmpeg" 0 +2
+Delete "$INSTDIR\ffmpeg.exe"
+IfFileExists "$INSTDIR\.tempo-ffprobe" 0 +2
+Delete "$INSTDIR\ffprobe.exe"
+Delete "$INSTDIR\.tempo-ffmpeg"
+Delete "$INSTDIR\.tempo-ffprobe"
 !include "remove.nsh"
 Delete "$INSTDIR\Uninstall.exe"
 RMDir "$INSTDIR"

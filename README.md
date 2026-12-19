@@ -2,11 +2,13 @@
 
 **Cut a clip, shape its speed, and export a smooth MP4 on Windows.** Tempo works locally and uses a small, muted preview so you can edit on modest hardware. Your video stays on your computer.
 
-[Windows releases](https://github.com/shibil62/Tempo/releases) · [Build instructions](BUILDING.md) · [Release notes](CHANGELOG.md) · [Code signing](SIGNING.md)
+[Windows releases](https://github.com/shibil62/Tempo/releases) · [Build instructions](BUILDING.md) · [Release notes](CHANGELOG.md) · [Code signing policy](SIGNING.md) · [MIT license](LICENSE)
 
 ## Install on Windows x64
 
-Download `Tempo-3-Setup.exe` from the release assets. The installer includes Python, Tcl/Tk, FFmpeg and FFprobe. It installs for the current user and adds shortcuts to the desktop and Start menu.
+Download `Tempo-3-Setup.exe` from the release assets. The installer includes Python and Tcl/Tk. Tempo uses your existing FFmpeg and FFprobe if available. If either is missing, first launch offers a verified download of up to 60 MB. You can also install the tools yourself and reopen Tempo. It installs for the current user and adds shortcuts to the desktop and Start menu.
+
+Uninstall through **Settings → Apps → Tempo**. Your videos and saved exports remain in place.
 
 The initial test installer is **unsigned**. Check its SHA-256 against the checksum in the release. A matching checksum confirms that the file matches the published build. It does not verify the publisher.
 
@@ -63,3 +65,11 @@ Fragments shorter than 50 ms are discarded. Cuts are subject to frame timing. Te
 ## Development
 
 Run `python tempo.py` with Python 3.12, Tk, FFmpeg and FFprobe installed. See [BUILDING.md](BUILDING.md) for the packaging process and [NOTICE.txt](NOTICE.txt) for third party components. Report bugs with the input format, selected times, export settings and error message. Remove personal file paths before posting logs.
+
+## Code signing policy
+
+The Windows preview is unsigned. See the [signing policy](SIGNING.md) for release ownership, the proposed SignPath process and verification requirements. Read the [privacy policy](PRIVACY.md) for details about optional downloads.
+
+## License
+
+Tempo is available under the [MIT License](LICENSE). Third party software retains its own license.

@@ -6,7 +6,7 @@
 - Undo and redo restore cuts, selections and speed edits.
 - A muted 10 fps preview shows speed changes without running motion estimation.
 - Export settings explain resolution, frame rate, smoothing and audio.
-- A per-user Windows installer bundles the editor and media tools.
+- A per-user Windows installer includes the editor and offers verified media tool downloads when needed.
 
 ### Verification
 
